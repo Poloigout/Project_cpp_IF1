@@ -1,16 +1,18 @@
 #pragma once
 #include <vector>
+#include <stdexcept>
+#include <iostream>
 template <typename T>
 class BinaryTree
 {
 public:
-	void setDepth(int _depth);
+	void setDepth(int depth);
 	void setNode(int level, int position, T value);
 	T getNode(int level, int position) const;
 	void display() const;
 
 private:
-	std::vector<vector<T>> _tree;
+	std::vector<std::vector<T>> _tree;
 	int _depth = 0;
 };
 

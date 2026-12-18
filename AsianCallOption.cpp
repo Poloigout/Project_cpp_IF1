@@ -1,6 +1,7 @@
 #include "AsianCallOption.h"
+#include <algorithm>
 
-AsianCallOption::AsianCallOption(const std::vector<double> timeSteps, double strike)
+AsianCallOption::AsianCallOption(const std::vector<double>& timeSteps, double strike)
 	: AsianOption(timeSteps), _strike(strike) {
 }
 

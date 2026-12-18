@@ -2,10 +2,10 @@
 #include <random>
 class MT {
 private:
-    std::mt19937_64 generator;
+    std::mt19937 generator;
     std::uniform_real_distribution<double> unif;
     std::normal_distribution<double> norm;
-    MT() : generator(std::random_device{}()), unif(0.0, 1.0), norm(0.0, 1.0) {}
+    MT() : generator(1981), unif(0.0, 1.0), norm(0.0, 1.0) {}
     MT(const MT&) = delete;
     MT& operator=(const MT&) = delete;
     static MT& getInstance() {

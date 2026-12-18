@@ -1,8 +1,17 @@
 #include "AsianOption.h"
 #include <numeric>
+#include <stdexcept>
+
+namespace {
+    double lastTime(const std::vector<double>& t) {
+        if (t.empty())
+            throw std::invalid_argument("AsianOption: the time steps must not be empty");
+        return t.back();
+    }
+}
 
 AsianOption::AsianOption(const std::vector<double>& timeSteps)
-    : Option(timeSteps.back()), timeSteps(timeSteps)
+    : Option(lastTime(timeSteps)), timeSteps(timeSteps)
 {
 }
 
@@ -10,6 +19,7 @@ const std::vector<double>& AsianOption::getTimeSteps() const
 {
     return timeSteps;
 }
+
 double AsianOption::payoffPath(const std::vector<double>& path) const
 {
     if (path.empty())
@@ -18,6 +28,7 @@ double AsianOption::payoffPath(const std::vector<double>& path) const
     double mean = std::accumulate(path.begin(), path.end(), 0.0) / path.size();
     return payoff(mean);
 }
+
 bool AsianOption::isAsianOption() const
 {
     return true;

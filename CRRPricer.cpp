@@ -46,32 +46,33 @@ void CRRPricer::compute() {
 		S *= (1.0 + _down);
 	}
 
-
 	for (int i = 0; i <= _depth; i++) {
-		_tree.setNode(_depth, i, _option->payoff(S));
+		double intrinsic = _option->payoff(S);
+		_tree.setNode(_depth, i, intrinsic);
 		if (american) {
-			_exercise.setNode(_depth, i, _option->payoff(S));
+			_exercise.setNode(_depth, i, intrinsic > 0.0);
 		}
 		S *= ratio;
 	}
 
+	double S_n0 = _asset_price * std::pow(1.0 + _down, _depth - 1);   // S(n,0) pour n = depth-1
 	for (int n = _depth - 1; n >= 0; n--) {
+		double S_ni = S_n0;                                           // S(n,i), i = 0 au départ
 		for (int i = 0; i <= n; i++) {
 			double value = (q * _tree.getNode(n + 1, i + 1) + (1.0 - q) * _tree.getNode(n + 1, i))
 				/ (1.0 + _interest_rate);
 			if (american) {
-				double S_ni= _asset_price * std::pow(1.0 + _up, i)
-					* std::pow(1.0 + _down, n - i);        // S(n,i) du sujet
-				bool exercise = (_option->payoff(S_ni) >= value);
+				double intrinsic = _option->payoff(S_ni);
+				bool exercise = (intrinsic >= value);
 				_exercise.setNode(n, i, exercise);
-				_tree.setNode(n, i, exercise ? _option->payoff(S_ni) : value);
-
+				_tree.setNode(n, i, exercise ? intrinsic : value);
 			}
 			else {
 				_tree.setNode(n, i, value);
 			}
-			
+			S_ni *= ratio;
 		}
+		S_n0 /= (1.0 + _down);                                        // passe au niveau n-1
 	}
 	_computed = true;
 }
