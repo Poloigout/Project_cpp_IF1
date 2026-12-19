@@ -129,7 +129,6 @@
     <ClCompile Include="AsianCallOption.cpp" />
     <ClCompile Include="AsianOption.cpp" />
     <ClCompile Include="AsianPutOption.cpp" />
-    <ClCompile Include="BinaryTree.cpp" />
     <ClCompile Include="BlackScholesPricer.cpp" />
     <ClCompile Include="BlackScholesMCPricer.cpp" />
     <ClCompile Include="CallOption.cpp" />
@@ -142,7 +141,6 @@
     <ClCompile Include="Option.cpp" />
     <ClCompile Include="Project_C++.cpp" />
     <ClCompile Include="PutOption.cpp" />
-    <ClCompile Include="test.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AmericanCallOption.h" />
