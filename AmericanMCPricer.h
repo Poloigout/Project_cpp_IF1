@@ -1,6 +1,6 @@
 #pragma once
 #include "Option.h"
-
+#include <vector>
 
 
 /*
@@ -59,6 +59,11 @@ class AmericanMCPricer {
 		//chaque arbre est un sceanrio aleatoire et randomTreeNode calcul le prix de ce scenario
 		double randomTreeNode(double S, int k, int nbBranches) const;//fonction recursive
 
+
+
+		// Régression des moindres carrés de y sur (1, x, x²) : renvoie beta[0], beta[1], beta[2]
+		// tels que y ≈ beta[0] + beta[1]·x + beta[2]·x². static : n'utilise aucun membre de l'objet.
+		static void regress(const std::vector<double>& x, const std::vector<double>& y, double beta[3]);
 
 	public :
 		AmericanMCPricer(Option* option, double S0, double r, double sigma, int nbSteps);

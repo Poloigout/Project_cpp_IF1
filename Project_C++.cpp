@@ -111,7 +111,8 @@ int main() {
     
     
     
-    
+    AmericanMCPricer amcLS(&amPut, 100.0, 0.05, 0.2, 50);    // m = 50 dates d'exercice
+    std::cout << "Longstaff-Schwartz (m=50, 100 000 chemins) : " << amcLS.priceLongstaffSchwartz(100000) << "\n";
     
     
     
