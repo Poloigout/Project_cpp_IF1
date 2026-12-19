@@ -1,10 +1,15 @@
 #pragma once
+#include <vector>
 class Option {
-private:
+protected:
 	double _expiry;
 	
 public:
-	double getExpiry();
+	Option(double);
+	virtual ~Option() = default;
+	double getExpiry() const;
 	virtual double payoff(double) const= 0;
-	Option(double _expiry);
+	virtual double payoffPath(const std::vector<double>& path) const;
+	virtual bool isAsianOption() const;
+	virtual bool isAmericanOption() const;
 };

@@ -6,5 +6,5 @@ class CallOption: public EuropeanVanillaOption{
 public:
 	CallOption(double, double);
 	optionType GetOptionType() const override;
-	double payoff(double z)const;
+	double payoff(double z)const override;
 };
