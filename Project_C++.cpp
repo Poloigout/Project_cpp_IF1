@@ -15,6 +15,7 @@
 #include "BlackScholesPricer.h"
 #include "BlackScholesMCPricer.h"
 #include "CRRPricer.h"
+#include "AmericanMCPricer.h"
 using Clock = std::chrono::steady_clock;
 static int failures = 0;
 static double since(Clock::time_point t0) { return std::chrono::duration<double>(Clock::now() - t0).count(); }
@@ -102,6 +103,23 @@ int main() {
     std::cout << "\n=== 4. Performance ===\n";
     { CRRPricer crr(&aput, 3000, S0, r, sigma); auto t0 = Clock::now(); double p = crr(); std::cout << "CRR put americain depth 3000 : " << p << " en " << since(t0) << " s\n"; }
     { BlackScholesMCPricer mc(&call, S0, r, sigma); auto t0 = Clock::now(); mc.generate(5000000); std::cout << "MC call 5 000 000 chemins : " << mc() << " en " << since(t0) << " s\n"; }
+    
+    std::cout << "\n=== 5. Bonus : MC americain ===\n";
+    AmericanPutOption amPut(1.0, 100.0);
+    AmericanMCPricer amc(&amPut, 100.0, 0.05, 0.2, 3);            // m = 3 dates d'exercice
+    std::cout << "Arbre aleatoire (b=50, 200 arbres) : " << amc.priceRandomTree(50, 200) << "\n";
+    
+    
+    
+    
+    
+    
+    
+    
     std::cout << "\n" << (failures == 0 ? "TOUS LES TESTS PASSENT" : std::to_string(failures) + " TEST(S) EN ECHEC") << "\n";
     return failures;
+
+
+    
+
 }

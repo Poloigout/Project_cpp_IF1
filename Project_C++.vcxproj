@@ -124,6 +124,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="AmericanCallOption.cpp" />
+    <ClCompile Include="AmericanMCPricer.cpp" />
     <ClCompile Include="AmericanOption.cpp" />
     <ClCompile Include="AmericanPutOption.cpp" />
     <ClCompile Include="AsianCallOption.cpp" />
@@ -144,6 +145,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AmericanCallOption.h" />
+    <ClInclude Include="AmericanMCPricer.h" />
     <ClInclude Include="AmericanOption.h" />
     <ClInclude Include="AmericanPutOption.h" />
     <ClInclude Include="AsianCallOption.h" />
