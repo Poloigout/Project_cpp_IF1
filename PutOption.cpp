@@ -4,7 +4,7 @@
 PutOption::PutOption(double e, double s) :EuropeanVanillaOption(e, s) {}
 
 optionType PutOption::GetOptionType() const {
-	return optionType::Put;
+	return optionType::put;
 }
 
 double PutOption::payoff(double z) const {

@@ -5,7 +5,7 @@ EuropeanDigitalCallOption::EuropeanDigitalCallOption(double expiry, double strik
 }
 
 optionType EuropeanDigitalCallOption::GetOptionType() const {
-	return optionType::Call;
+	return optionType::call;
 }
 
 double EuropeanDigitalCallOption::payoff(double z) const {

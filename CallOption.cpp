@@ -3,7 +3,7 @@
 CallOption::CallOption(double e,double s):EuropeanVanillaOption(e,s){}
 
 optionType CallOption::GetOptionType() const{
-	return optionType::Call;
+	return optionType::call;
 }
 
 double CallOption::payoff(double z) const {

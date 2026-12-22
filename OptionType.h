@@ -1,5 +1,5 @@
 #pragma once
 enum class optionType{
-	Call,
-	Put
+	call,
+	put
 };
