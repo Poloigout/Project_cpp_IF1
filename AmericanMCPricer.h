@@ -33,6 +33,8 @@
  * Validation : le put américain (S0 = K = 100, r = 5 %, sigma = 20 %, T = 1)
  * doit être proche du prix CRR, environ 6.09.
  */
+
+
 class AmericanMCPricer {
 
 	private:
@@ -69,13 +71,7 @@ class AmericanMCPricer {
 		AmericanMCPricer(Option* option, double S0, double r, double sigma, int nbSteps);
 
 		double priceRandomTree(int nbBranches, int nbTrees);   // méthode du prof (Broadie-Glasserman)
-		double priceLongstaffSchwartz(int nbPaths);             // méthode de Longstaff-Schwartz
-
-
-	
-		
-		
-		
+		double priceLongstaffSchwartz(int nbPaths);             // méthode de Longstaff-Schwartz	
 
 };
 

@@ -29,7 +29,7 @@ double BlackScholesPricer::operator()() const {
 		double K = _digital->_strike;
 		double d2 = (std::log(asset_price / K) + (interest_rate - (volatility * volatility) / 2.0) * T) / (volatility * std::sqrt(T));
 		double disc = std::exp(-interest_rate * T);
-		if (_digital->GetOptionType() == optionType::Call) {
+		if (_digital->GetOptionType() == optionType::call) {
 			return disc * normal_cdf(d2);
 		}
 		return disc * normal_cdf(-d2);
@@ -38,7 +38,7 @@ double BlackScholesPricer::operator()() const {
 	double d1 = (std::log(asset_price / _option->_strike) + (interest_rate + (volatility * volatility) / 2) * (_option->getExpiry())) / (volatility * std::sqrt(_option->getExpiry()));
 	double d2 = d1 - volatility * std::sqrt(_option->getExpiry());
 	double price = 0.0;
-	if (_option->GetOptionType() == optionType::Call) {
+	if (_option->GetOptionType() == optionType::call) {
 		price = normal_cdf(d1) * asset_price - normal_cdf(d2) * _option->_strike * std::exp(-interest_rate * _option->getExpiry());
 	}
 	else {
@@ -56,14 +56,14 @@ double BlackScholesPricer::delta() const {
 		double sqrtT = std::sqrt(T);
 		double d2 = (std::log(asset_price / K) + (interest_rate - (volatility * volatility) / 2.0) * T) / (volatility * sqrtT);
 		double value = std::exp(-interest_rate * T) * normal_pdf(d2) / (asset_price * volatility * sqrtT);
-		if (_digital->GetOptionType() == optionType::Call) {
+		if (_digital->GetOptionType() == optionType::call) {
 			return value;
 		}
 		return -value;
 	}
 
 	double d1 = (std::log(asset_price / _option->_strike) + (interest_rate + volatility * volatility / 2.0) * (_option->getExpiry())) / (volatility * std::sqrt(_option->getExpiry()));
-	if (_option->GetOptionType() == optionType::Call) {
+	if (_option->GetOptionType() == optionType::call) {
 		return normal_cdf(d1);
 	}
 	return normal_cdf(d1) - 1.0;

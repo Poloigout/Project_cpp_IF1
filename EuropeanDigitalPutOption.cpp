@@ -5,7 +5,7 @@ EuropeanDigitalPutOption::EuropeanDigitalPutOption(double expiry, double strike)
 }
 
 optionType EuropeanDigitalPutOption::GetOptionType() const {
-	return optionType::Put;
+	return optionType::put;
 }
 
 double EuropeanDigitalPutOption::payoff(double z) const {
